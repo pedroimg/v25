@@ -1,0 +1,21 @@
+/* Formatos de botão (usado no player e na prévia do admin) */
+[data-shape="rect"] { border-radius: 0 !important; }
+[data-shape="round"] { border-radius: 16px !important; }
+[data-shape="soft"] { border-radius: 34px !important; }
+[data-shape="pill"] { border-radius: 999px !important; }
+[data-shape="ellipse"] { border-radius: 50% !important; }
+[data-shape="leaf"] { border-radius: 0 48% 0 48% !important; }
+[data-shape="blob"] { border-radius: 62% 38% 46% 54% / 55% 45% 55% 45% !important; }
+[data-shape="hexagon"] { clip-path: polygon(14% 0, 86% 0, 100% 50%, 86% 100%, 14% 100%, 0 50%); border-radius: 0 !important; }
+[data-shape="octagon"] { clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%); border-radius: 0 !important; }
+[data-shape="diamond"] { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); border-radius: 0 !important; }
+[data-shape="parallelogram"] { clip-path: polygon(16% 0, 100% 0, 84% 100%, 0 100%); border-radius: 0 !important; }
+[data-shape="trapezoid"] { clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); border-radius: 0 !important; }
+[data-shape="pentagon"] { clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); border-radius: 0 !important; }
+[data-shape="arrowr"] { clip-path: polygon(0 0, 82% 0, 100% 50%, 82% 100%, 0 100%); border-radius: 0 !important; }
+[data-shape="arrowl"] { clip-path: polygon(18% 0, 100% 0, 100% 100%, 18% 100%, 0 50%); border-radius: 0 !important; }
+[data-shape="cut"] { clip-path: polygon(12% 0, 100% 0, 100% 88%, 88% 100%, 0 100%, 0 12%); border-radius: 0 !important; }
+[data-shape="ticket"] { clip-path: polygon(0 0, 100% 0, 100% 36%, 96% 42%, 96% 58%, 100% 64%, 100% 100%, 0 100%, 0 64%, 4% 58%, 4% 42%, 0 36%); border-radius: 0 !important; }
+[data-shape="star"] { clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); border-radius: 0 !important; }
+[data-shape="cross"] { clip-path: polygon(33% 0, 67% 0, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 100%, 33% 100%, 33% 67%, 0 67%, 0 33%, 33% 33%); border-radius: 0 !important; }
+[data-shape="shield"] { clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%); border-radius: 0 !important; }

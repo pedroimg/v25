@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="screen-orientation" content="landscape">
+<link rel="icon" href="">
+<title>Molly TV</title>
+<link rel="stylesheet" href="assets/app.css?v=">
+<link rel="stylesheet" href="assets/v11.css?v=">
+<link rel="stylesheet" href="assets/v12.css?v=">
+<link rel="stylesheet" href="assets/shapes.css?v=">
+
+
+</head>
+<body class="on-login"><div id="rotateOverlay" class="rotate-overlay">
+  <div class="rotate-box">
+    <div class="rotate-phone">📱↻</div>
+    <h2>Gire seu aparelho</h2>
+    <p>Para melhor experiência, utilize o aplicativo na horizontal (modo paisagem).</p>
+    <button type="button" id="forceLandscapeBtn" class="primary">Ativar Tela Horizontal</button>
+  </div>
+</div>
+
+<div id="app">
+  <main id="main">
+    <!-- TELA 1: LOGIN / ESCOLHA DE SERVIDOR -->
+    <section id="serverScreen" class="screen active">
+      <div class="login-card v11-login">
+        <div class="v11-left">
+          <div class="v13-login-brand"><button type="button" id="msgLogin" class="v13-msg hidden">Mensagem</button><div class="login-logo"><span class="brand-mark">▶</span> <b id="loginBrandName">Molly TV</b></div></div>
+          <div id="m15Connection" role="status"></div>
+          <h1 class="login-title">Bem-vindo ao Molly TV</h1>
+          <p id="welcomeText"></p>
+          <div class="v11-mac"><small>Endereço MAC</small><strong id="loginMac" class="js-mac">—</strong></div>
+          <div id="v11FreeArea" class="v11-free">
+            <button type="button" class="free-btn" id="useFree">▶ Acesse grátis</button>
+            <div id="v11ExtraFree"></div><p id="v11FreeNotice" hidden>O acesso grátis contém propaganda e pode ficar offline sem aviso prévio.</p>
+          </div>
+          <button type="button" id="activationRefresh" class="primary">↻ Atualizar ativação</button>
+          <div id="loginSupportWrap" class="login-support"></div>
+        </div>
+        <div class="v11-right"><h2>Listas/Servidores</h2><div id="paidChoices" class="paid-grid"></div></div>
+      </div>
+    </section>
+
+    <!-- TELA 2: DASHBOARD HOME (IDÊNTICA AO ANEXO) -->
+    <section id="homeScreen" class="screen home-dashboard v12-home" data-v12-theme="theme1">
+      <div class="home-top-bar">
+        <div></div>
+        <div class="home-top-right">
+          <div id="expiryText" class="expiry-text">Playlist ativa</div>
+          <div class="expiry-text server-line js-server-name"></div>
+        </div>
+      </div>
+
+      <div class="home-center-brand"><button type="button" id="msgHome" class="v13-msg hidden">Mensagem</button>
+        
+        
+          <div class="home-logo-fallback">▶ <span>Molly TV</span></div>
+        
+        <div class="v12-shortcuts" id="v12Shortcuts"><button type="button" id="radioBtn" class="radio-btn hidden" title="Rádio" aria-label="Rádio"><span aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m4 7 16-5M4 8h16a2 2 0 0 1 2 2v10H2V10a2 2 0 0 1 2-2Z"/><circle cx="7.5" cy="14" r="2.5"/><path d="M13 12h5m-5 4h5"/></svg></span><span>Rádio</span></button></div>
+      </div>
+
+      <div class="iptv-grid">
+        <!-- Coluna 1: TV ao vivo (grande) -->
+        <button class="iptv-tile tile-live" data-screen="live">
+          <div class="tile-icon-wrap" id="iconWrapLive"><svg class="tile-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 8 32 18 42 8"/><rect x="8" y="18" width="48" height="36" rx="6"/><polygon points="27 29 41 36 27 43 27 29" fill="currentColor" stroke="none"/></svg></div>
+          <span class="tile-label">TV ao vivo</span>
+        </button>
+
+        <!-- Coluna 2: Filmes & Jogos -->
+        <div class="iptv-col-mid">
+          <button class="iptv-tile tile-sq" data-screen="movies">
+            <div class="tile-icon-wrap" id="iconWrapMovies"><svg class="tile-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="24" width="44" height="28" rx="4"/><path d="M10 24L52 12l2 8-44 12z"/><path d="m20 21 5-6m9 2 5-6"/></svg></div>
+            <span class="tile-label">Filmes</span>
+          </button>
+          <button class="iptv-tile tile-sq" id="gamesBtn">
+            <div class="tile-icon-wrap" id="iconWrapGames"><svg class="tile-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="28" r="14"/><path d="M28 21l6 4-2 7h-8l-2-7z"/><line x1="39" y1="39" x2="52" y2="52"/><line x1="44" y1="35" x2="54" y2="45"/><line x1="35" y1="44" x2="45" y2="54"/></svg></div>
+            <span class="tile-label">Jogos</span>
+          </button>
+        </div>
+
+        <!-- Coluna 3: Séries & Alterar lista de reprodução -->
+        <div class="iptv-col-mid">
+          <button class="iptv-tile tile-sq" data-screen="series">
+            <div class="tile-icon-wrap" id="iconWrapSeries"><svg class="tile-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="48" height="40" rx="4"/><path d="M18 12v40M46 12v40M8 23h10M8 40h10m28-17h10M46 40h10"/><path d="m27 24 13 8-13 8z"/></svg></div>
+            <span class="tile-label">Séries</span>
+          </button>
+          <button class="iptv-tile tile-sq" id="changePlaylistBtn">
+            <div class="tile-icon-wrap" id="iconWrapPlaylist"><svg class="tile-svg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="8" width="46" height="13" rx="4"/><rect x="9" y="25" width="46" height="13" rx="4"/><rect x="9" y="42" width="46" height="13" rx="4"/><path d="M16 14h1m7 0h1m-9 17h1m7 0h1m-9 17h1m7 0h1"/></svg></div>
+            <span class="tile-label">Servidores</span>
+          </button>
+        </div>
+
+        <!-- Coluna 4: Configurações, Recarregar portal, Saída -->
+        <div class="v12-right"><div class="home-adslot" id="homeAdSlot" data-ad="1"></div><div class="iptv-col-right">
+          <button class="iptv-side-btn" id="settingsBtn">
+            <span class="side-icon-wrap" id="iconWrapSettings"><svg class="tile-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+            <span>Configurações</span>
+          </button>
+          <button class="iptv-side-btn" id="reloadBtn">
+            <span class="side-icon-wrap" id="iconWrapReload"><svg class="tile-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
+            <span>Atualizar</span>
+          </button>
+          <button class="iptv-side-btn" id="logoutBtn">
+            <span class="side-icon-wrap" id="iconWrapLogout"><svg class="tile-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+            <span>Sair</span>
+          </button>
+        </div></div>
+      </div>
+
+      <div class="home-footer-bar">
+        <div id="homeWhatsappWrap"></div>
+                  
+        <button type="button" id="appFsBtn" class="app-fs-btn hidden">⛶ Abrir em tela cheia</button>
+        <div id="appVersionText" class="version-text">V23</div>
+      </div>
+    </section>
+
+    <!-- TELA JOGOS (nativa, com a mesma barra de cima) -->
+    <section id="gamesScreen" class="screen catalog-dashboard games-screen">
+      <div class="catalog-topbar">
+        <nav class="top-nav-links">
+          <button type="button" data-navhome="1">Home</button>
+          <span class="sep">|</span>
+          <button type="button" data-nav="live">TV ao vivo</button>
+          <span class="sep">|</span>
+          <button type="button" data-nav="movies">Filmes</button>
+          <span class="sep">|</span>
+          <button type="button" data-nav="series">Series</button>
+          <span class="sep sep-fs">|</span>
+          <button type="button" class="nav-fs hidden" title="Tela cheia"><span class="nfs-ic">⛶</span><span class="nfs-tx"> Tela cheia</span></button>
+        </nav>
+        <div class="search-pill">
+          <span>🔍</span>
+          <input id="gamesSearch" placeholder="Buscar time..." aria-label="Buscar time">
+        </div>
+        <div class="catalog-brand">
+          <b>Molly TV</b>
+          <div class="srv-badge js-server-name"></div>
+        </div>
+      </div>
+      <div class="gm-wrap"><div class="gm-title">⚽ JOGOS DO DIA</div><div id="gamesList" class="gm-list"></div>
+        <div class="gm-foot"><button type="button" id="gamesReload" class="ml-btn">↻ Atualizar</button></div></div>
+    </section>
+
+    <!-- RÁDIO -->
+    <section id="radioScreen" class="screen catalog-dashboard radio-screen">
+      <div class="catalog-topbar">
+        <nav class="top-nav-links">
+          <button type="button" data-navhome="1">Home</button><span class="sep">|</span>
+          <button type="button" data-nav="live">TV ao vivo</button><span class="sep">|</span>
+          <button type="button" data-nav="movies">Filmes</button><span class="sep">|</span>
+          <button type="button" data-nav="series">Series</button>
+        </nav>
+        <div class="catalog-brand"><b>📻 Rádio</b> <button id="m15Gifs" hidden type="button">Animação de tela</button></div>
+      </div>
+      <div class="live-layout radio-layout">
+        <div class="channel-list" id="rdList"></div>
+        <div class="video-panel rd-panel">
+          <div class="rd-now"><div id="rdNowLogo" class="rd-now-logo">📻</div>
+            <div class="rd-now-txt"><small>Tocando agora</small><strong id="rdNowName">—</strong><div id="rdMsg" class="rd-msg"></div></div></div>
+          <button type="button" id="rdStop" hidden class="rd-stop">■ Parar</button>
+          <p class="rd-hint">Escolha uma rádio na lista. Ela continua tocando enquanto você navega; abrir um canal ou filme para a rádio.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 3: CATÁLOGO (TV AO VIVO, FILMES E SÉRIES NA MESMA ESTRUTURA VERTICAL) -->
+    <section id="catalogScreen" class="screen catalog-dashboard">
+      <div class="catalog-topbar">
+        <nav class="top-nav-links">
+          <button type="button" id="navHome">Home</button>
+          <span class="sep">|</span>
+          <button type="button" id="navLive" data-nav="live">TV ao vivo</button>
+          <span class="sep">|</span>
+          <button type="button" id="navMovies" data-nav="movies">Filmes</button>
+          <span class="sep">|</span>
+          <button type="button" id="navSeries" data-nav="series">Series</button>
+          <span class="sep sep-fs">|</span>
+          <button type="button" id="navFsBtn" class="nav-fs hidden" title="Tela cheia"><span class="nfs-ic">⛶</span><span class="nfs-tx"> Tela cheia</span></button>
+        </nav>
+        <div class="search-pill">
+          <span>🔍</span>
+          <input id="search" placeholder="Buscar..." aria-label="Buscar">
+        </div>
+        <div class="catalog-brand">
+          <b>Molly TV</b>
+          <div class="srv-badge js-server-name"></div>
+        </div>
+      </div>
+
+      <div id="liveLayout" class="live-layout">
+        <!-- Coluna 1: Pastas / Categorias com contagem -->
+        <aside class="categories" id="categories"></aside>
+
+        <!-- Coluna 2: Lista vertical de Canais, Filmes ou Séries -->
+        <div class="channel-list" id="items"></div>
+
+        <!-- Coluna 3: Prévia do Player + EPG ou Detalhes do Filme/Série -->
+        <div class="video-panel" id="videoPanel">
+          <div id="videoContainer" tabindex="0" aria-label="Prévia do canal. OK para tela cheia." class="video-container">
+            <div class="video-placeholder" id="videoPlaceholder">Selecione um conteúdo para reproduzir</div>
+            <video id="video" playsinline></video>
+            <!-- Animação de troca de canal: carregando + nome do canal -->
+            <div id="chSpinner" class="ch-spinner hidden"><i></i></div>
+            <div id="chBadge" class="ch-badge hidden"></div>
+            <!-- Overlay de controles em Tela Cheia (setinha de voltar ao clicar na tela) -->
+            <div id="fsOverlay" class="fs-overlay hidden">
+              <div class="m15-vod-tools"><button type="button" data-m15-timer>Temporizador</button><button id="m15Prev" hidden>◀ Episódio</button><button id="m15Rewind" hidden>−10 s</button><button id="m15Forward" hidden>+10 s</button></div>
+              <button type="button" id="fsBackBtn" class="fs-back-btn" title="Voltar da tela cheia">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                <span>Voltar</span>
+              </button>
+              <div id="fsChannelTitle" class="fs-channel-title"></div>
+              <div class="fs-server js-server-name"></div>
+              <button type="button" id="vodNextBtn" class="vod-next hidden">Próximo episódio →</button>
+              <div id="fsLiveBar" class="fs-live-bar hidden">
+                <button type="button" id="fsEpg">+ EPG</button>
+                <button type="button" id="fsFav">☆ Favorito</button>
+                <button type="button" id="fsMulti">▣ Multitela</button>
+              </div>
+            </div>
+            <div id="vodPlayerMsg" class="vod-player-msg"></div>
+            <!-- Texto rolante dentro do player (aparece em tela cheia e ao assistir filme/série) -->
+            <div id="tickerPlayer" class="ticker ticker-p hidden"><div id="tickerPlayerText"></div></div>
+          </div>
+
+          <div class="video-actions">
+            <button type="button" data-m15-timer>Temporizador</button>
+            <button type="button" id="fullscreenBtn">⛶ Tela cheia</button>
+            <button type="button" id="epgFullBtn" class="live-only">+ EPG</button>
+            <button type="button" id="favLiveBtn" class="live-only">☆ Favorito</button>
+            <button type="button" id="multiBtn" class="live-only">▣ Multitela</button>
+            <button type="button" id="castBtn" class="live-only hidden">⎙ Transmitir</button>
+            <button type="button" id="nextEpisode" class="hidden">Próximo episódio →</button>
+          </div>
+
+          <!-- Painel de EPG (Guia de Programação) ou Sinopse/Episódios -->
+          <div id="epgBox" class="epg-box">
+            <div id="epgChannelName" class="epg-title">Guia de Programação (EPG)</div>
+            <div id="epgList" class="epg-list">Selecione um canal para ver a programação.</div>
+          </div>
+
+          <div id="vodInlineDetail" class="vod-inline-detail hidden"></div>
+          <div id="playerMessage" class="notice"></div>
+        </div>
+      </div>
+
+      <!-- FILMES / SÉRIES: LAYOUT ESTILO IBO PRO (CATEGORIAS À ESQUERDA + GRADE DE PÔSTERES) -->
+      <div id="vodLayout" class="vod-layout hidden">
+        <aside class="vod-side">
+          <div class="vod-side-logo">
+            
+          </div>
+          <div class="vod-side-actions">
+            <button type="button" id="vodBackBtn"><span class="vs-ico">&#8249;</span> Voltar</button>
+            <button type="button" id="vodSearchBtn"><span class="vs-ico">&#9906;</span> Procurar</button>
+          </div>
+          <div id="vodCats" class="vod-cats"></div>
+        </aside>
+        <section class="vod-main">
+          <div class="vod-main-head">
+            <select id="vodSort" class="vod-sort" aria-label="Ordenar">
+              <option value="added">Ordenar por Adição</option>
+              <option value="az">Ordenar por Nome (A-Z)</option>
+              <option value="za">Ordenar por Nome (Z-A)</option>
+              <option value="rating">Ordenar por Avaliação</option>
+            </select>
+            <h2 id="vodTitle" class="vod-title"></h2>
+          </div>
+          <div id="vodGrid" class="vod-grid"></div>
+        </section>
+      </div>
+
+      <!-- TELA DE DETALHES (FILME / SÉRIE) -->
+      <div id="vodDetail" class="vod-detail hidden"></div>
+
+      <!-- PLAYER EM TELA CHEIA PARA FILMES / SÉRIES (O VÍDEO É MOVIDO PARA CÁ AO ASSISTIR) -->
+      <div id="vodPlayerHost" class="vod-player-host hidden"></div>
+    </section>
+
+    <!-- TELA 4: CONFIGURAÇÕES (MOSTRA NOME DO SERVIDOR + WHATSAPP SUPORTE/CONTRATAÇÃO) -->
+    <section id="settingsScreen" class="screen">
+      <header class="m18-settings-head"><button class="back" id="settingsBack">← Voltar para Home</button>
+      <h1>Configurações</h1><strong class="js-mac"></strong></header><div class="m18-settings-body">
+      <div class="server-card settings-card">
+        <div class="setting-row">
+          <span class="setting-label">Servidor Conectado:</span>
+          <strong id="currentServerName" class="setting-value">—</strong>
+        </div>
+        <div class="setting-row">
+          <span class="setting-label">Usuário:</span>
+          <strong id="currentUserText" class="setting-value">—</strong>
+        </div>
+        <div class="setting-row" id="expiryRow">
+          <span class="setting-label">Validade da Lista:</span>
+          <strong id="currentExpiryText" class="setting-value">—</strong>
+        </div>
+        <div id="macAccountList"></div><div class="m18-account-actions">
+          <button id="settingsChange" class="soft">Trocar de servidor / conta</button>
+          <div id="settingsWhatsappArea"></div>
+        </div>
+      </div>
+    <div class="settings-actions m18-preferences"></div></div>
+</section>
+
+    <!-- TELA 5: CONTRATE SEU PLANO / SUPORTE -->
+    <section id="contractScreen" class="screen">
+      <button class="back" id="contractBack">← Voltar</button>
+      <h1>Suporte e Contratação</h1>
+      <div class="srv-badge js-server-name" style="margin-bottom:10px"></div>
+      <div id="contractContent" class="server-card"></div>
+    </section>
+  </main>
+
+  <!-- MODAL DE LOGIN DO SERVIDOR PAGO (sem sugestão de senha do navegador) -->
+  <div id="loginModal" class="qr-modal hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="qr-box login-box-modal">
+      <button type="button" id="loginClose" class="qr-close" aria-label="Fechar">&times;</button>
+      <h3 id="loginTitle">Entrar</h3>
+      <p class="qr-msg">Informe seu usuário e senha</p>
+      <form id="loginForm" method="post" action="#" autocomplete="on" onsubmit="return false">
+        <label>Usuário
+          <input id="username" name="username" type="text" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false">
+        </label>
+        <label>Senha
+          <input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+        </label>
+        <label class="keep-row"><input type="checkbox" id="keepChk"><span>Manter conectado</span></label>
+        <button type="submit" id="loginBtn" class="primary wide">Entrar</button>
+        <div id="loginError" class="error"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE AVISOS (pop-up do servidor, vencimento) -->
+  <div id="noticeModal" class="qr-modal hidden" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+    <div class="qr-box notice-box">
+      <button type="button" id="noticeClose" class="qr-close" aria-label="Fechar">&times;</button>
+      <h3 id="noticeTitle"></h3>
+      <img id="noticeImg" class="qr-img notice-img hidden" alt="">
+      <p id="noticeText" class="notice-text"></p>
+      <div id="noticeActions" class="notice-actions"></div>
+    </div>
+  </div>
+
+  <div id="v12ExitModal" class="v12-exit hidden" role="dialog" aria-modal="true" aria-labelledby="v12ExitTitle"><div class="v12-exit-card"><div class="v12-power" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></svg></div><h2 id="v12ExitTitle">Deseja sair do aplicativo?</h2><div><button type="button" id="v12ExitYes">✓ Sim</button><button type="button" id="v12ExitNo">✕ Não</button></div></div></div>
+  <!-- SENHA DE CONTEÚDO ADULTO -->
+  <div id="pinModal" class="qr-modal hidden" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <div class="qr-box pin-box">
+      <button type="button" id="pinClose" class="qr-close" aria-label="Fechar">&times;</button>
+      <h3 id="pinTitle">🔒 Conteúdo adulto</h3>
+      <p class="qr-msg">Digite a senha para abrir esta pasta</p>
+      <input id="pinInput" name="xt_pin" type="text" class="pw-mask pin-input" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="••••">
+      <div id="pinError" class="error"></div>
+      <div class="notice-actions" style="margin-top:12px">
+        <button type="button" id="pinOk" class="primary notice-ok">Liberar</button>
+        <button type="button" id="pinCancel" class="soft notice-ok">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICAÇÕES -->
+  <div id="v13MessageModal" class="v12-exit hidden" role="dialog" aria-modal="true" aria-labelledby="v13MessageTitle"><div class="v12-exit-card"><h2 id="v13MessageTitle"></h2><p id="v13MessageText" style="white-space:pre-wrap;max-height:45vh;overflow:auto"></p><p id="v13MessageError" aria-live="polite"></p><div><button type="button" id="v13MsgLater">Fechar</button><button type="button" id="v13MsgRead">OK, já li</button></div></div></div>
+  <div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+  <!-- MODAL SUPORTE / CONTRATAR (QR CODE + WHATSAPP) -->
+  <div id="qrModal" class="qr-modal hidden" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="qr-box">
+      <button type="button" id="qrClose" class="qr-close" aria-label="Fechar">&times;</button>
+      <h3 id="qrTitle">Suporte / Contratar</h3>
+      <p id="qrMsg" class="qr-msg"></p>
+      <img id="qrImg" class="qr-img hidden" alt="QR Code">
+      <div id="qrWaWrap"></div>
+    </div>
+  </div>
+
+  <footer id="ticker" class="ticker hidden"><div id="tickerText"></div></footer>
+</div>
+
+<script>window.MollyLocal=true;window.APP_CONFIG=JSON.parse(localStorage.getItem('m16config')||'{}');</script>
+<script>window.XT_PREVIEW=false; if (window.XT_PREVIEW) document.body.classList.add('xt-preview');</script>
+<script src="assets/layout.js?v="></script>
+
+<div id="epgFull" class="epg-full hidden">
+  <video id="epgBgVideo" muted playsinline></video>
+  <div class="epg-full-shade"></div>
+  <div class="epg-full-body">
+    <div class="epg-full-head"><strong id="epgFullTitle">EPG</strong>
+      <span><button type="button" id="epgFullFav">☆ Favorito</button><button type="button" id="epgFullClose">✕ Fechar</button></span></div>
+    <div id="epgFullList" class="epg-full-list"></div>
+  </div>
+</div>
+<div id="pip" class="pip hidden">
+  <video id="pipVideo" muted playsinline></video>
+  <div class="pip-bar"><button type="button" id="pipSwap">Abrir como principal</button><button type="button" id="pipChange">Trocar canal</button></div>
+  <button type="button" id="pipClose" class="pip-x" aria-label="Fechar miniatura">✕</button>
+</div>
+<div id="pipPicker" class="pip-picker hidden"><div class="pip-picker-box"><div class="pip-picker-head"><strong>Escolha o canal da miniatura</strong><button type="button" id="pipPickerClose">✕</button></div><input id="pipPickerQ" placeholder="Buscar canal"><div class="pip-picker-cols"><div id="pipPickerCats"></div><div id="pipPickerList"></div></div></div></div>
+<link rel="stylesheet" href="assets/player-tools.css?v=152"><script src="assets/player-tools.js?v=152"></script>
+<script src="assets/android-bridge.js"></script><script src="assets/android-app.js?v="></script>
+</body>
+</html>

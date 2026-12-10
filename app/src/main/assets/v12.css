@@ -1,0 +1,84 @@
+/* Molly TV V12 — a paleta controla os cartões e a confirmação de saída. */
+:root{--v12-hi:#c84dff;--v12-mid:#7212c9;--v12-dark:#250535}
+#homeScreen.v12-home{height:100vh;max-height:100vh;min-height:0;overflow:hidden;padding:clamp(8px,2vh,24px) clamp(12px,3vw,54px);gap:clamp(5px,1.2vh,16px);justify-content:space-between}
+#homeScreen.v12-home .home-top-bar{min-height:0;flex:0 0 auto;justify-content:flex-end}
+#homeScreen.v12-home .home-top-right{gap:1px}
+#homeScreen.v12-home .expiry-text{font-size:clamp(10px,1.65vh,17px)}
+#homeScreen.v12-home .home-center-brand{flex:0 0 auto;width:100%;min-width:0;min-height:0;display:flex;justify-content:center;align-items:center;gap:clamp(10px,2vw,30px);margin:0;overflow:visible}
+#homeScreen.v12-home .home-center-brand>img{max-width:29%;width:auto;max-height:clamp(32px,10vh,100px);flex-shrink:0;object-fit:contain}
+#homeScreen.v12-home .home-logo-fallback{flex:0 0 auto;max-width:36%;font-size:clamp(17px,3.4vw,46px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+#homeScreen.v12-home .home-logo-fallback span{color:var(--v12-hi)}
+#homeScreen.v12-home .v12-shortcuts{display:flex;align-items:center;gap:clamp(6px,1vw,14px);min-width:0;max-width:72%;overflow-x:auto;padding:5px 6px;scrollbar-width:thin;scrollbar-color:var(--v12-mid) transparent}
+#homeScreen.v12-home .radio-btn,#homeScreen.v12-home .v12-shortcut{position:relative;inset:auto;transform:none;flex:0 0 auto;width:auto;min-width:clamp(68px,10vw,160px);max-width:220px;height:clamp(30px,7vh,70px);display:flex;gap:6px;align-items:center;justify-content:center;padding:4px 10px;font-size:clamp(10px,1.5vw,18px);font-weight:700;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#homeScreen.v12-home .radio-btn span:first-child,#homeScreen.v12-home .v12-shortcut span:first-child{font-size:1.25em;flex-shrink:0;display:flex;align-items:center}
+#homeScreen.v12-home .v12-shortcut img{width:clamp(18px,3.5vh,36px);height:clamp(18px,3.5vh,36px);object-fit:contain;max-width:none;max-height:none}
+#homeScreen.v12-home .v12-shortcut span:last-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#homeScreen.v12-home .iptv-grid{display:grid;grid-template-columns:1.28fr 1fr 1fr 1.12fr;gap:clamp(7px,1.15vw,18px);width:100%;height:auto;min-height:0;max-width:none;margin:0;flex:1 1 auto;align-items:stretch}
+#homeScreen.v12-home[data-v12-theme="theme4"] .iptv-grid{grid-template-columns:1.25fr .9fr .9fr 2.35fr}
+#homeScreen.v12-home .iptv-col-mid,#homeScreen.v12-home .iptv-col-right{min-width:0;min-height:0;gap:clamp(7px,1.15vw,18px);height:auto;grid-template-rows:repeat(2,minmax(0,1fr))}
+#homeScreen.v12-home .v12-right{display:flex;flex-direction:column;gap:clamp(7px,1.15vw,18px);min-height:0;min-width:0}
+#homeScreen.v12-home .iptv-col-right{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));flex:1;min-height:0}
+#homeScreen.v12-home[data-v12-theme="theme4"] .iptv-col-right{flex:0 0 25%;grid-template-columns:1.25fr 1fr .85fr;grid-template-rows:minmax(0,1fr)}
+#homeScreen.v12-home .iptv-tile,#homeScreen.v12-home .iptv-side-btn,#homeScreen.v12-home .radio-btn,#homeScreen.v12-home .v12-shortcut,#homeScreen.v12-home .v12-footer-game,.v12-exit-card button{color:white;background:radial-gradient(ellipse at 12% -16%,var(--v12-mid) 0%,transparent 60%),radial-gradient(ellipse at 90% 113%,var(--v12-hi) 0%,transparent 43%),linear-gradient(155deg,var(--v12-dark),#100b1b 56%,var(--v12-dark) 75%,var(--v12-mid));border:1px solid var(--v12-hi);border-radius:clamp(9px,1.5vw,22px);box-shadow:inset 0 1px 1px #ffffff70,inset 0 -3px 12px #ffffff12,0 0 10px var(--v12-dark);backdrop-filter:none;text-shadow:0 2px 4px #0009;isolation:isolate;overflow:hidden;min-height:0;min-width:0;font-weight:750}
+#homeScreen.v12-home .iptv-tile:before,#homeScreen.v12-home .iptv-side-btn:before{content:"";position:absolute;z-index:-1;inset:55% -15% -40% -20%;border-radius:50%;transform:rotate(-13deg);border-top:1px solid var(--v12-hi);background:linear-gradient(180deg,transparent,var(--v12-mid));opacity:.58;pointer-events:none}
+#homeScreen.v12-home .iptv-tile,#homeScreen.v12-home .iptv-side-btn{position:relative;justify-content:center;align-items:center;padding:clamp(5px,1vh,14px);gap:clamp(4px,1vh,12px)}
+#homeScreen.v12-home .iptv-side-btn{justify-content:flex-start;padding-inline:clamp(8px,1.3vw,22px);font-size:clamp(11px,1.55vw,24px);text-align:left}
+#homeScreen.v12-home[data-v12-theme="theme4"] .iptv-side-btn{flex-direction:column;justify-content:center;padding:4px;font-size:clamp(8px,1.04vw,16px);text-align:center;gap:4px;line-height:1.08}
+#homeScreen.v12-home .tile-icon-wrap,#homeScreen.v12-home .side-icon-wrap{display:flex;align-items:center;justify-content:center;max-width:100%;flex:0 1 auto;min-height:0}
+#homeScreen.v12-home .tile-svg,#homeScreen.v12-home .tile-custom-icon{width:clamp(22px,8vh,80px);height:clamp(22px,8vh,80px);max-width:100%;max-height:100%}
+#homeScreen.v12-home .tile-live .tile-svg,#homeScreen.v12-home .tile-live .tile-custom-icon{width:clamp(45px,16vh,150px);height:clamp(45px,16vh,150px)}
+#homeScreen.v12-home .tile-label{font-size:clamp(12px,1.85vw,30px);line-height:1.1;font-weight:800;text-transform:uppercase;text-align:center;overflow-wrap:anywhere}
+#homeScreen.v12-home .tile-live .tile-label{font-size:clamp(17px,2.7vw,40px)}
+#homeScreen.v12-home .side-icon-wrap{width:clamp(16px,4vh,40px);height:clamp(16px,4vh,40px);flex-shrink:0}
+#homeScreen.v12-home button:focus,#homeScreen.v12-home a:focus,.v12-exit-card button:focus{outline:2px solid #fff;outline-offset:-3px;box-shadow:0 0 16px var(--v12-hi),inset 0 0 8px var(--v12-hi);transform:none;z-index:2}
+#homeScreen.v12-home .home-adslot{position:relative;inset:auto;width:100%;height:auto;flex:1 1 auto;min-height:0;display:none;border:1px solid var(--v12-hi);border-radius:clamp(9px,1.5vw,22px);overflow:hidden;background:#0c0816;box-shadow:inset 0 0 24px var(--v12-dark)}
+#homeScreen.v12-home[data-v12-theme="theme4"] .home-adslot.on{display:flex;flex-direction:column;align-items:stretch}
+#homeScreen.v12-home .v12-ad-welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(ellipse at 88% 98%,var(--v12-mid),transparent 58%),linear-gradient(145deg,var(--v12-dark),#090714 60%,var(--v12-dark));padding:10px;text-align:center}
+#homeScreen.v12-home .v12-ad-welcome strong{font-size:clamp(18px,3.4vw,48px);font-weight:900;color:white}
+#homeScreen.v12-home .v12-ad-welcome span{font-size:clamp(12px,2vw,30px);font-weight:700}
+#homeScreen.v12-home .v12-ad-frame{flex:1;min-height:0;overflow:hidden;position:relative;width:100%;height:0}
+#homeScreen.v12-home .v12-ad-frame>a,#homeScreen.v12-home .v12-ad-frame>div{display:block;width:100%;height:100%}
+#homeScreen.v12-home .v12-ad-dots{position:absolute;bottom:5px;left:0;right:0;height:9px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+#homeScreen.v12-home .v12-ad-dots i{width:6px;height:6px;border-radius:50%;background:#ffffff80}#homeScreen.v12-home .v12-ad-dots i.active{background:var(--v12-hi);box-shadow:0 0 5px var(--v12-hi)}
+#homeScreen.v12-home .home-footer-bar{flex:0 0 auto;min-height:0;gap:8px;flex-wrap:nowrap;margin:0}
+#homeScreen.v12-home .v12-footer-game{display:flex;gap:6px;align-items:center;justify-content:center;padding:3px 9px;border-radius:8px;font-size:clamp(10px,1.6vh,17px)}
+#homeScreen.v12-home .v12-footer-game .tile-svg,#homeScreen.v12-home .v12-footer-game .tile-custom-icon{width:clamp(14px,3vh,24px);height:clamp(14px,3vh,24px)}
+#homeScreen.v12-home .v12-footer-game .tile-label{font-size:inherit;text-transform:none}
+#homeScreen.v12-home .version-text{font-size:clamp(10px,1.6vh,17px)}
+#homeScreen.v12-home .home-footer-bar .wa-btn,#homeScreen.v12-home .home-footer-bar .app-fs-btn{padding:4px 8px;font-size:clamp(10px,1.6vh,16px)}
+#homeScreen.v12-home .sec-hidden,#homeScreen.v12-home .hidden{display:none!important}#homeScreen.v12-home .sec-locked{opacity:.48}
+.v12-exit{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#000b;padding:12px}.v12-exit-card{width:min(92vw,520px);border:1px solid var(--v12-hi);border-radius:20px;background:radial-gradient(ellipse at 90% 100%,var(--v12-mid),transparent 60%),linear-gradient(145deg,var(--v12-dark),#100b1a 55%,var(--v12-dark));box-shadow:0 0 22px var(--v12-mid);padding:clamp(16px,4vh,32px);text-align:center;color:white}.v12-exit-card h2{font-size:clamp(18px,3vw,27px);margin:10px 0 20px}.v12-power{font-size:38px;color:var(--v12-hi)}.v12-exit-card>div:last-child{display:flex;gap:12px}.v12-exit-card button{flex:1;padding:12px;font-size:18px;min-width:0;border-radius:12px}
+@media(max-height:420px) and (orientation:landscape){#homeScreen.v12-home .home-top-bar{position:relative}#homeScreen.v12-home .home-center-brand>img{max-height:38px}#homeScreen.v12-home .home-footer-bar .wa-btn{max-height:25px}#homeScreen.v12-home .tile-label{font-size:clamp(10px,1.8vw,20px)}}
+
+#homeScreen.v12-home .iptv-tile,#homeScreen.v12-home .iptv-side-btn,#homeScreen.v12-home .radio-btn,#homeScreen.v12-home .v12-shortcut,#homeScreen.v12-home .v12-footer-game{border-color:var(--v12-hi);animation:none}
+#homeScreen.v12-home .v12-shortcuts:focus-within{scroll-behavior:auto}
+#homeScreen.v12-home .iptv-grid{max-height:72vh}
+
+/* V13: separate fill, curve and outline; text remains opaque. */
+body{--v13-fill:1;--v13-border:var(--v12-hi)}
+#homeScreen.v12-home .iptv-tile,#homeScreen.v12-home .iptv-side-btn,#homeScreen.v12-home .radio-btn,#homeScreen.v12-home .v12-shortcut,.v12-exit-card button{position:relative;isolation:isolate;background:transparent;border-color:var(--v13-border);box-shadow:none}
+#homeScreen.v12-home .iptv-tile:before,#homeScreen.v12-home .iptv-side-btn:before,#homeScreen.v12-home .radio-btn:before,#homeScreen.v12-home .v12-shortcut:before,.v12-exit-card button:before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;transform:none;border:0;background:radial-gradient(ellipse at 12% -16%,var(--v12-mid),transparent 60%),radial-gradient(ellipse at 90% 113%,var(--v12-hi),transparent 43%),linear-gradient(155deg,var(--v12-dark),#100b1b 56%,var(--v12-dark) 75%,var(--v12-mid));opacity:var(--v13-fill);pointer-events:none}
+#homeScreen.v12-home .iptv-tile:after,#homeScreen.v12-home .iptv-side-btn:after,#homeScreen.v12-home .radio-btn:after,#homeScreen.v12-home .v12-shortcut:after,.v12-exit-card button:after{content:'';position:absolute;inset:55% -15% -40% -20%;z-index:-1;border-radius:50%;transform:rotate(-13deg);border-top:1px solid var(--v12-hi);background:linear-gradient(180deg,transparent,var(--v12-mid));opacity:calc(.58 * var(--v13-fill));pointer-events:none}
+#homeScreen.v12-home .iptv-grid .iptv-tile,#homeScreen.v12-home .iptv-grid .iptv-side-btn{scale:.9}
+
+#homeScreen.v12-home .home-adslot{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:hidden}
+#homeScreen.v12-home .v12-ad-frame img{background:transparent!important;border:0!important;width:100%;height:100%;display:block}
+#homeScreen.v12-home{background:transparent!important}
+#items button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#reloadBtn.v13-loading .side-icon-wrap{animation:v13-spin 1s linear infinite}@keyframes v13-spin{to{transform:rotate(360deg)}}
+#videoContainer.switching{animation:v13-fade .22s ease-out}@keyframes v13-fade{from{opacity:.55}to{opacity:1}}
+.pip{overflow:visible!important}.pip video{border-radius:8px}.pip .pip-x,.pip #pipMove{position:absolute;top:-34px;width:30px;height:30px;border-radius:50%;background:#16111e;color:#fff;z-index:5;touch-action:none;padding:3px}.pip .pip-x{left:auto;right:0}.pip #pipMove{left:0;right:auto}
+@media(orientation:landscape) and (max-height:500px){.login-form,.server-card{max-height:90dvh;overflow:auto}input{scroll-margin:12px}}
+
+.v13-login-brand{display:flex;align-items:center;gap:10px}.v13-msg{padding:8px 12px;border-radius:10px;border:1px solid var(--v12-hi);background:var(--v12-dark);color:white;animation:v13-notify 1.3s ease-in-out infinite;white-space:nowrap;flex-shrink:0}.v13-msg.hidden{display:none!important}@keyframes v13-notify{50%{box-shadow:0 0 14px var(--v12-hi);opacity:.65}}@media(prefers-reduced-motion:reduce){.v13-msg{animation:none}}
+#loginModal .login-box-modal{max-height:92dvh;overflow:auto;overscroll-behavior:contain}#loginModal{overflow:auto}#v13MessageText{overflow-wrap:anywhere}
+
+.sec-locked{opacity:.48;filter:saturate(.35)}
+#homeScreen .v12-shortcuts{max-width:58%}
+
+#settingsScreen.active{width:100%;max-width:1180px;height:100%;max-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden}
+.m18-settings-head{display:flex;gap:1em;align-items:center;flex:none}.m18-settings-head .back{margin:auto 0}.m18-settings-head h1{flex:1;font-size:clamp(18px,3.6vh,34px)}.m18-settings-head strong{font-size:clamp(12px,2.3vh,21px)}
+.m18-settings-body{display:flex;gap:2vw;min-height:0;flex:1}.m18-settings-body .settings-card,.m18-preferences{flex:1;min-width:0;min-height:0}.m18-settings-body .settings-card{gap:1.2vh}.m18-preferences{display:flex;flex-flow:column nowrap;overflow-y:auto;padding:6px;margin:0;justify-content:flex-start}.m18-preferences:empty{display:none}.m18-preferences button{flex:none;text-align:left}.m18-account-actions{display:grid;gap:6px}#macAccountList{overflow:auto;min-height:0;font-size:.9em}
+#items button:focus,#search:focus,#search:hover,#vodSearchBtn:focus,#vodSearchBtn:hover,#settingsScreen button:focus,.vd-ep:focus{outline:3px solid #ffda38!important;outline-offset:-3px!important}
+.vd-eps{grid-template-columns:1fr!important}.vd-eps .vd-ep{display:flex;align-items:center;gap:.8em;min-height:54px;text-align:left}.episode-thumb{width:clamp(65px,7vw,118px);aspect-ratio:16/9;object-fit:cover;border-radius:5px}.vd-ep-title{flex:1;min-width:0}.vd-ep-title progress{display:block;width:min(100%,330px);height:5px;margin-top:5px;accent-color:#a881ff}.vod-card>small{display:block;padding:0 5px 4px;color:#d1cbdf}
+#m18Speed{font-size:.82em;margin-inline-start:auto}.v13-login-brand{display:flex;align-items:center}
